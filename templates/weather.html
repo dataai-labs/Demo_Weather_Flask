@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Search{% endblock %}
+
+{% block content %}
+<div class="weather-container">
+    <h2>Search Weather by City Name</h2>
+    
+    <form method="POST" action="{{ url_for('weather') }}" class="search-form">
+        <div class="form-group">
+            <input type="text" 
+                   id="city" 
+                   name="city" 
+                   placeholder="Enter city name (e.g., London, New York, Tokyo)" 
+                   required 
+                   autofocus>
+            <button type="submit">Search</button>
+        </div>
+    </form>
+    
+    {% if error_message %}
+    <div class="error-message">
+        {{ error_message }}
+    </div>
+    {% endif %}
+    
+    {% if weather_data %}
+    <div class="weather-card">
+        <div class="weather-header">
+            <h2>{{ weather_data.city }}, {% if weather_data.admin1 %}{{ weather_data.admin1 }}, {% endif %}{{ weather_data.country }}</h2>
+        </div>
+        
+        <div class="weather-main">
+            <div class="emoji-section">
+                <span class="weather-emoji">{{ weather_data.emoji }}</span>
+                <p class="weather-description">{{ weather_data.description }}</p>
+            </div>
+            
+            <div class="temperature-section">
+                <span class="temperature">{{ weather_data.temperature }}°C</span>
+            </div>
+        </div>
+        
+        <div class="weather-details">
+            <div class="detail">
+                <span class="label">Local Time:</span>
+                <span class="value">{{ weather_data.local_time }}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Timezone:</span>
+                <span class="value">{{ weather_data.timezone }}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Humidity:</span>
+                <span class="value">{{ weather_data.humidity }}%</span>
+            </div>
+            <div class="detail">
+                <span class="label">Wind Speed:</span>
+                <span class="value">{{ weather_data.wind_speed }} km/h</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="search-again">
+        <p>Want to check another city? Fill the form above.</p>
+    </div>
+    {% endif %}
+    
+    {% if not weather_data and not error_message %}
+    <div class="info-box">
+        <h3>How to use:</h3>
+        <ol>
+            <li>Enter a city name in the search box above</li>
+            <li>Click the "Search" button</li>
+            <li>View real-time weather data including:
+                <ul>
+                    <li>🌡️ Current temperature</li>
+                    <li>☁️ Weather condition with icon</li>
+                    <li>🕐 Local time in that city</li>
+                    <li>💧 Humidity level</li>
+                    <li>💨 Wind speed</li>
+                </ul>
+            </li>
+        </ol>
+        <p><strong>Try searching for:</strong> London, New York, Tokyo, Paris, Sydney, Mumbai, Rio de Janeiro, etc.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

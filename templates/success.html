@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Success{% endblock %}
+
+{% block content %}
+<h2>✓ Form Submitted Successfully!</h2>
+
+<div class="success-message">
+    <p>Thank you, <strong>{{ name }}</strong>!</p>
+    <p>Your email <strong>{{ email }}</strong> has been received.</p>
+</div>
+
+<p><a href="/">Back to Home</a></p>
+{% endblock %}

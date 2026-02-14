@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}User - {{ name }}{% endblock %}
+
+{% block content %}
+<h2>Hello, {{ name }}!</h2>
+<p>This page demonstrates dynamic URL parameters.</p>
+<p>The name "<strong>{{ name }}</strong>" was passed through the URL.</p>
+
+<p><a href="/">Back to Home</a></p>
+{% endblock %}

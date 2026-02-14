@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+.git/
+.gitignore
+.DS_Store
+.vscode/
+.idea/
+*.log
+.pytest_cache/
+.coverage
+*.egg-info/
+.env
