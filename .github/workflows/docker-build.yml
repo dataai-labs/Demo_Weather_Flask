@@ -1,0 +1,36 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      - name: Build Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: false
+          tags: weather-app:latest
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build and test image
+        run: docker build -t weather-app:test .
+      - name: Test container health
+        run: |
+          docker run -d -p 5000:5000 --name weather-test weather-app:test
+          sleep 2
+          curl -f http://localhost:5000/ || exit 1
+          docker stop weather-test
